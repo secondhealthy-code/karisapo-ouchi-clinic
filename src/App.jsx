@@ -121,17 +121,7 @@ const reformPresets = [
   { name: "カスタム金額", cost: 0, desc: "金額を自由入力" },
 ];
 
-// ── Bank Data ──
-const banks = [
-  { name: "千葉銀行", variable: 0.725, fixed10: 1.55, fixed35: 1.95 },
-  { name: "千葉興業銀行", variable: 0.775, fixed10: 1.50, fixed35: 1.90 },
-  { name: "京葉銀行", variable: 0.750, fixed10: 1.60, fixed35: 2.00 },
-  { name: "ろうきん", variable: 0.80, fixed10: 1.35, fixed35: 1.85 },
-  { name: "千葉信用金庫", variable: 0.85, fixed10: 1.65, fixed35: 2.10 },
-  { name: "JA（農協）", variable: 0.80, fixed10: 1.45, fixed35: 1.92 },
-];
-
-const PIE_COLORS = ["#0f2848", "#e8963e"];
+const PIE_COLORS = [CONFIG.colors.accentDark, CONFIG.colors.primary];
 
 // ── Styles ──
 const card = {
@@ -141,15 +131,15 @@ const card = {
 
 const sectionTitle = (text, sub) => (
   <div style={{ marginBottom: 14 }}>
-    <h2 style={{ fontSize: 16, fontWeight: 800, color: "#0f2848", margin: 0, display: "flex", alignItems: "center", gap: 8 }}>
-      <span style={{ display: "inline-block", width: 4, height: 20, background: "linear-gradient(180deg,#e8963e,#d4782a)", borderRadius: 2, flexShrink: 0 }} />
+    <h2 style={{ fontSize: 16, fontWeight: 800, color: CONFIG.colors.accentDark, margin: 0, display: "flex", alignItems: "center", gap: 8 }}>
+      <span style={{ display: "inline-block", width: 4, height: 20, background: `linear-gradient(180deg,${CONFIG.colors.primary},#489f42)`, borderRadius: 2, flexShrink: 0 }} />
       {text}
     </h2>
     {sub && <p style={{ fontSize: 12, color: "#7a8a9e", margin: "3px 0 0 12px" }}>{sub}</p>}
   </div>
 );
 
-function SliderInput({ label, value, onChange, min, max, step, unit, note, color = "#0f2848" }) {
+function SliderInput({ label, value, onChange, min, max, step, unit, note, color = CONFIG.colors.primary }) {
   const pct = ((value - min) / (max - min)) * 100;
   return (
     <div style={{ marginBottom: 20 }}>
@@ -158,7 +148,7 @@ function SliderInput({ label, value, onChange, min, max, step, unit, note, color
         <div style={{ display: "flex", alignItems: "baseline", gap: 3 }}>
           <input type="number" value={value} step={step}
             onChange={e => onChange(Math.min(max, Math.max(min, Number(e.target.value))))}
-            style={{ width: unit === "万円" ? 75 : 55, textAlign: "right", fontSize: 20, fontWeight: 800, color: "#0f2848", border: "none", borderBottom: "2px solid #e8963e", background: "transparent", outline: "none" }} />
+            style={{ width: unit === "万円" ? 75 : 55, textAlign: "right", fontSize: 20, fontWeight: 800, color: CONFIG.colors.accentDark, border: "none", borderBottom: `2px solid ${CONFIG.colors.primary}`, background: "transparent", outline: "none" }} />
           <span style={{ fontSize: 13, fontWeight: 700, color: "#5a6a7e" }}>{unit}</span>
         </div>
       </div>
@@ -181,8 +171,8 @@ function RateTypeSelector({ value, onChange, label }) {
         {RATE_TYPES.map(rt => (
           <button key={rt.key} onClick={() => onChange(rt.key)} style={{
             flex: 1, padding: "8px 4px", borderRadius: 10, fontSize: 12, fontWeight: 700, cursor: "pointer",
-            border: value === rt.key ? "2px solid #0f2848" : "1px solid #ccd5e0",
-            background: value === rt.key ? "#0f2848" : "#fff",
+            border: value === rt.key ? `2px solid ${CONFIG.colors.accentDark}` : "1px solid #ccd5e0",
+            background: value === rt.key ? CONFIG.colors.accentDark : "#fff",
             color: value === rt.key ? "#fff" : "#5a6a7e",
             transition: "all 0.2s",
           }}>
@@ -203,7 +193,7 @@ function OptionalInput({ label, value, onChange, unit, placeholder }) {
         <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
           <input type="number" value={value} placeholder={placeholder || "未入力可"}
             onChange={e => onChange(e.target.value === "" ? "" : Number(e.target.value))}
-            style={{ width: 100, textAlign: "right", fontSize: 15, fontWeight: 700, color: "#0f2848", border: "1px solid #dde3ec", borderRadius: 8, padding: "6px 8px", outline: "none", background: "#f8fafb" }} />
+            style={{ width: 100, textAlign: "right", fontSize: 15, fontWeight: 700, color: CONFIG.colors.accentDark, border: "1px solid #dde3ec", borderRadius: 8, padding: "6px 8px", outline: "none", background: "#f8fafb" }} />
           <span style={{ fontSize: 12, color: "#7a8a9e" }}>{unit}</span>
         </div>
       </div>
@@ -215,6 +205,10 @@ function OptionalInput({ label, value, onChange, unit, placeholder }) {
 // Main Component
 // ══════════════════════════════════════
 export default function KariSapoSimulator() {
+  const T = CONFIG.colors;
+  const M = CONFIG.messages;
+  const F = CONFIG.features;
+
   // ── Mode ──
   const [mode, setMode] = useState("reform"); // "reform" | "simple"
   const [animIn, setAnimIn] = useState(false);
@@ -327,10 +321,10 @@ export default function KariSapoSimulator() {
     }}>
       {/* ── Header ── */}
       <div style={{
-        background: "linear-gradient(135deg, #0f2848 0%, #1a3a5c 50%, #0f2848 100%)",
+        background: `linear-gradient(135deg, ${T.accentDark} 0%, #2d4a2e 50%, ${T.accentDark} 100%)`,
         padding: "28px 20px 24px", textAlign: "center", position: "relative", overflow: "hidden",
       }}>
-        <div style={{ position: "absolute", top: -40, right: -40, width: 160, height: 160, borderRadius: "50%", background: "rgba(232,150,62,0.12)" }} />
+        <div style={{ position: "absolute", top: -40, right: -40, width: 160, height: 160, borderRadius: "50%", background: "rgba(90,180,80,0.14)" }} />
         {CONFIG.company.logoUrl ? (
           <div style={{ marginBottom: 12, display: "flex", justifyContent: "center", position: "relative", zIndex: 1 }}>
             <img
@@ -340,14 +334,16 @@ export default function KariSapoSimulator() {
             />
           </div>
         ) : null}
-        <div style={{ display: "inline-block", padding: "3px 14px", borderRadius: 20, background: "rgba(232,150,62,0.2)", marginBottom: 10 }}>
-          <span style={{ fontSize: 11, fontWeight: 700, color: "#e8963e", letterSpacing: "0.1em" }}>カリサポ ー 住宅ローン借り換えサービス</span>
+        <div style={{ display: "inline-block", padding: "3px 14px", borderRadius: 20, background: "rgba(90,180,80,0.22)", marginBottom: 10 }}>
+          <span style={{ fontSize: 11, fontWeight: 700, color: T.primary, letterSpacing: "0.06em" }}>
+            {CONFIG.company.name} ー {CONFIG.company.tagline}
+          </span>
         </div>
-        <h1 style={{ fontSize: 20, fontWeight: 900, color: "#fff", margin: "0 0 6px", lineHeight: 1.4 }}>
-          住宅ローン借り換え<br />シミュレーター
+        <h1 style={{ fontSize: 20, fontWeight: 900, color: "#fff", margin: "0 0 6px", lineHeight: 1.4, whiteSpace: "pre-line" }}>
+          {M.headerTitle}
         </h1>
-        <p style={{ fontSize: 12, color: "rgba(255,255,255,0.6)", margin: 0, lineHeight: 1.6 }}>
-          金利タイプ・返済方法を選んで<br />借り換えメリットを無料診断
+        <p style={{ fontSize: 12, color: "rgba(255,255,255,0.72)", margin: 0, lineHeight: 1.6, whiteSpace: "pre-line" }}>
+          {M.headerSub}
         </p>
       </div>
 
@@ -360,10 +356,10 @@ export default function KariSapoSimulator() {
           ].map(m => (
             <button key={m.key} onClick={() => setMode(m.key)} style={{
               flex: 1, padding: "14px 10px", borderRadius: 14, cursor: "pointer", textAlign: "center",
-              border: mode === m.key ? "2.5px solid #0f2848" : "1.5px solid #ccd5e0",
-              background: mode === m.key ? "linear-gradient(135deg, #0f2848, #1a3a5c)" : "#fff",
+              border: mode === m.key ? `2.5px solid ${T.accentDark}` : "1.5px solid #ccd5e0",
+              background: mode === m.key ? `linear-gradient(135deg, ${T.accentDark}, #2d4a2e)` : "#fff",
               color: mode === m.key ? "#fff" : "#2c3e50",
-              transition: "all 0.3s", boxShadow: mode === m.key ? "0 4px 16px rgba(15,40,72,0.2)" : "none",
+              transition: "all 0.3s", boxShadow: mode === m.key ? "0 4px 16px rgba(35,24,21,0.18)" : "none",
             }}>
               <span style={{ fontSize: 24, display: "block", marginBottom: 4 }}>{m.icon}</span>
               <span style={{ fontSize: 13, fontWeight: 800, display: "block", lineHeight: 1.3 }}>{m.title}</span>
@@ -375,13 +371,10 @@ export default function KariSapoSimulator() {
         {/* ── Alert Banner ── */}
         <div style={{
           padding: "12px 14px", borderRadius: 12, marginBottom: 16,
-          background: "linear-gradient(90deg, #fff8f0, #fff5eb)", border: "1px solid #f0d4b0",
+          background: "linear-gradient(90deg, #f4faf4, #eef6ee)", border: "1px solid rgba(90,180,80,0.35)",
         }}>
-          <p style={{ fontSize: 12, color: "#8b5e2a", margin: 0, lineHeight: 1.7, fontWeight: 500 }}>
-            {mode === "reform"
-              ? <>リフォーム代を<span style={{ fontWeight: 800, color: "#d4782a" }}>住宅ローンに組み込んで借り換え</span>ることで、手元の現金を出さずにリフォームが可能です。</>
-              : <><span style={{ fontWeight: 800 }}>金利上昇局面</span>の今こそ、金利の安い銀行への借り換えや<span style={{ fontWeight: 800, color: "#d4782a" }}>返済年数の延長</span>で月々の負担を軽減するチャンスです。</>
-            }
+          <p style={{ fontSize: 12, color: T.secondary, margin: 0, lineHeight: 1.7, fontWeight: 500 }}>
+            {mode === "reform" ? M.reformBanner : M.simpleBanner}
           </p>
         </div>
 
@@ -400,16 +393,16 @@ export default function KariSapoSimulator() {
                 }}
                   style={{
                     padding: "7px 12px", borderRadius: 20, fontSize: 11, fontWeight: 600, cursor: "pointer",
-                    border: selectedReform === i ? "2px solid #e8963e" : "1px solid #ccc",
-                    background: selectedReform === i ? "#fff8f0" : "#fff",
-                    color: selectedReform === i ? "#d4782a" : "#5a6a7e",
+                    border: selectedReform === i ? `2px solid ${T.primary}` : "1px solid #ccc",
+                    background: selectedReform === i ? "#f4faf4" : "#fff",
+                    color: selectedReform === i ? "#3d8f38" : "#5a6a7e",
                   }}>
                   {r.name}{i < reformPresets.length - 1 ? ` (${r.cost}万円)` : ""}
                 </button>
               ))}
             </div>
             {selectedReform >= 0 && selectedReform < reformPresets.length - 1 && (
-              <p style={{ fontSize: 11, color: "#8b5e2a", background: "#fff8f0", padding: "6px 10px", borderRadius: 8, margin: "0 0 8px" }}>
+              <p style={{ fontSize: 11, color: T.secondary, background: "#f4faf4", padding: "6px 10px", borderRadius: 8, margin: "0 0 8px" }}>
                 {reformPresets[selectedReform].desc}
               </p>
             )}
@@ -420,8 +413,8 @@ export default function KariSapoSimulator() {
             )}
             <div style={{ padding: "10px 14px", borderRadius: 10, background: "#f0f7ff", border: "1px solid #d0e4f5" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span style={{ fontSize: 13, fontWeight: 700, color: "#0f2848" }}>借り換え後の総借入額</span>
-                <span style={{ fontSize: 20, fontWeight: 900, color: "#0f2848" }}>
+                <span style={{ fontSize: 13, fontWeight: 700, color: T.accentDark }}>借り換え後の総借入額</span>
+                <span style={{ fontSize: 20, fontWeight: 900, color: T.accentDark }}>
                   {(balance + reformCost).toLocaleString()}<span style={{ fontSize: 13 }}>万円</span>
                 </span>
               </div>
@@ -449,7 +442,7 @@ export default function KariSapoSimulator() {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <label style={{ fontSize: 12, fontWeight: 600, color: "#5a6a7e" }}>当初金利の適用期間</label>
               <select value={currentRate1Period} onChange={e => setCurrentRate1Period(Number(e.target.value))}
-                style={{ padding: "6px 10px", borderRadius: 8, border: "1px solid #dde3ec", fontSize: 13, color: "#0f2848", fontWeight: 600, background: "#f8fafb" }}>
+                style={{ padding: "6px 10px", borderRadius: 8, border: "1px solid #dde3ec", fontSize: 13, color: T.accentDark, fontWeight: 600, background: "#f8fafb" }}>
                 <option value={0}>全期間</option>
                 {[1,2,3,5,7,10,15,20,25,30].map(y => <option key={y} value={y}>{y}年間</option>)}
               </select>
@@ -457,7 +450,7 @@ export default function KariSapoSimulator() {
           </div>
 
           {currentRate1Period > 0 && (
-            <SliderInput label="第二金利" value={currentRate2} onChange={setCurrentRate2} min={0.1} max={8.0} step={0.05} unit="%" color="#e8963e" />
+            <SliderInput label="第二金利" value={currentRate2} onChange={setCurrentRate2} min={0.1} max={8.0} step={0.05} unit="%" color={T.primary} />
           )}
 
           <SliderInput label="残りの返済年数" value={remainYears} onChange={setRemainYears} min={1} max={50} step={1} unit="年" />
@@ -469,8 +462,8 @@ export default function KariSapoSimulator() {
               {[{ k: "equal", l: "元利均等" }, { k: "principal", l: "元金均等" }].map(m => (
                 <button key={m.k} onClick={() => setRepayMethod(m.k)} style={{
                   flex: 1, padding: "10px", borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: "pointer",
-                  border: repayMethod === m.k ? "2px solid #0f2848" : "1px solid #ccd5e0",
-                  background: repayMethod === m.k ? "#0f2848" : "#fff",
+                  border: repayMethod === m.k ? `2px solid ${T.accentDark}` : "1px solid #ccd5e0",
+                  background: repayMethod === m.k ? T.accentDark : "#fff",
                   color: repayMethod === m.k ? "#fff" : "#5a6a7e",
                 }}>{m.l}</button>
               ))}
@@ -483,18 +476,18 @@ export default function KariSapoSimulator() {
         {/* ══════════════════════════════════════ */}
         {/* ── After (Refinanced Loan) ── */}
         {/* ══════════════════════════════════════ */}
-        <div style={{ ...card, border: "2px solid #e8963e" }}>
+        <div style={{ ...card, border: `2px solid ${T.primary}` }}>
           {sectionTitle("借り換え後の条件", "希望する借り換え条件を設定")}
 
           <RateTypeSelector value={newRateType} onChange={setNewRateType} label="借り換え後の金利タイプ" />
 
-          <SliderInput label="借り換え後の金利（当初金利）" value={newRate1} onChange={setNewRate1} min={0.1} max={5.0} step={0.05} unit="%" color="#e8963e" />
+          <SliderInput label="借り換え後の金利（当初金利）" value={newRate1} onChange={setNewRate1} min={0.1} max={5.0} step={0.05} unit="%" color={T.primary} />
 
           <div style={{ marginBottom: 16 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <label style={{ fontSize: 12, fontWeight: 600, color: "#5a6a7e" }}>当初金利の適用期間</label>
               <select value={newRate1Period} onChange={e => setNewRate1Period(Number(e.target.value))}
-                style={{ padding: "6px 10px", borderRadius: 8, border: "1px solid #dde3ec", fontSize: 13, color: "#0f2848", fontWeight: 600, background: "#f8fafb" }}>
+                style={{ padding: "6px 10px", borderRadius: 8, border: "1px solid #dde3ec", fontSize: 13, color: T.accentDark, fontWeight: 600, background: "#f8fafb" }}>
                 <option value={0}>全期間</option>
                 {[1,2,3,5,7,10,15,20,25,30,35].map(y => <option key={y} value={y}>{y}年間</option>)}
               </select>
@@ -502,10 +495,10 @@ export default function KariSapoSimulator() {
           </div>
 
           {newRate1Period > 0 && (
-            <SliderInput label="第二金利" value={newRate2} onChange={setNewRate2} min={0.1} max={8.0} step={0.05} unit="%" color="#e8963e" />
+            <SliderInput label="第二金利" value={newRate2} onChange={setNewRate2} min={0.1} max={8.0} step={0.05} unit="%" color={T.primary} />
           )}
 
-          <SliderInput label="借り換え後の返済年数" value={newYears} onChange={setNewYears} min={1} max={50} step={1} unit="年" color="#e8963e" />
+          <SliderInput label="借り換え後の返済年数" value={newYears} onChange={setNewYears} min={1} max={50} step={1} unit="年" color={T.primary} />
 
           <div style={{ marginBottom: 16 }}>
             <label style={{ fontSize: 13, fontWeight: 700, color: "#2c3e50", display: "block", marginBottom: 6 }}>返済方法</label>
@@ -513,8 +506,8 @@ export default function KariSapoSimulator() {
               {[{ k: "equal", l: "元利均等" }, { k: "principal", l: "元金均等" }].map(m => (
                 <button key={m.k} onClick={() => setNewRepayMethod(m.k)} style={{
                   flex: 1, padding: "10px", borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: "pointer",
-                  border: newRepayMethod === m.k ? "2px solid #e8963e" : "1px solid #ccd5e0",
-                  background: newRepayMethod === m.k ? "#e8963e" : "#fff",
+                  border: newRepayMethod === m.k ? `2px solid ${T.primary}` : "1px solid #ccd5e0",
+                  background: newRepayMethod === m.k ? T.primary : "#fff",
                   color: newRepayMethod === m.k ? "#fff" : "#5a6a7e",
                 }}>{m.l}</button>
               ))}
@@ -538,10 +531,10 @@ export default function KariSapoSimulator() {
         {/* ── Results ── */}
         {/* ══════════════════════════════════════ */}
         <div style={{
-          ...card, background: "linear-gradient(135deg, #0f2848 0%, #1a3a5c 100%)",
+          ...card, background: `linear-gradient(135deg, ${T.accentDark} 0%, #2d4a2e 100%)`,
           padding: "24px 18px", position: "relative", overflow: "hidden",
         }}>
-          <div style={{ position: "absolute", top: -20, right: -20, width: 120, height: 120, borderRadius: "50%", background: "rgba(232,150,62,0.1)" }} />
+          <div style={{ position: "absolute", top: -20, right: -20, width: 120, height: 120, borderRadius: "50%", background: "rgba(90,180,80,0.12)" }} />
 
           <h2 style={{ fontSize: 16, fontWeight: 800, color: "#fff", margin: "0 0 16px", textAlign: "center" }}>
             シミュレーション結果
@@ -550,16 +543,16 @@ export default function KariSapoSimulator() {
           {/* Monthly Savings */}
           <div style={{
             textAlign: "center", padding: "16px 14px", borderRadius: 14,
-            background: "linear-gradient(135deg, rgba(232,150,62,0.15), rgba(232,150,62,0.08))",
-            border: "1px solid rgba(232,150,62,0.3)", marginBottom: 16,
+            background: "linear-gradient(135deg, rgba(90,180,80,0.22), rgba(90,180,80,0.08))",
+            border: "1px solid rgba(90,180,80,0.4)", marginBottom: 16,
           }}>
             <p style={{ fontSize: 11, color: "rgba(255,255,255,0.7)", margin: "0 0 4px" }}>月々の返済額の差</p>
             <div style={{ display: "flex", alignItems: "baseline", justifyContent: "center", gap: 4 }}>
               {result.monthlySave > 0 ? (
                 <>
-                  <span style={{ fontSize: 14, color: "#e8963e", fontWeight: 700 }}>▼</span>
-                  <span style={{ fontSize: 36, fontWeight: 900, color: "#e8963e", lineHeight: 1 }}>{fmt(result.monthlySave)}</span>
-                  <span style={{ fontSize: 14, fontWeight: 700, color: "#e8963e" }}>円 削減</span>
+                  <span style={{ fontSize: 14, color: T.accent, fontWeight: 700 }}>▼</span>
+                  <span style={{ fontSize: 36, fontWeight: 900, color: T.primary, lineHeight: 1 }}>{fmt(result.monthlySave)}</span>
+                  <span style={{ fontSize: 14, fontWeight: 700, color: T.primary }}>円 削減</span>
                 </>
               ) : (
                 <>
@@ -586,9 +579,9 @@ export default function KariSapoSimulator() {
               <p style={{ fontSize: 20, fontWeight: 800, color: "#fff", margin: 0 }}>{fmt(result.beforeMonthly)}<span style={{ fontSize: 11 }}>円</span></p>
               <p style={{ fontSize: 10, color: "rgba(255,255,255,0.4)", margin: "3px 0 0" }}>{currentRate1}% / {remainYears}年</p>
             </div>
-            <div style={{ background: "rgba(232,150,62,0.12)", borderRadius: 12, padding: "14px 10px", textAlign: "center", border: "1px solid rgba(232,150,62,0.3)" }}>
+            <div style={{ background: "rgba(90,180,80,0.14)", borderRadius: 12, padding: "14px 10px", textAlign: "center", border: "1px solid rgba(90,180,80,0.35)" }}>
               <p style={{ fontSize: 10, color: "rgba(255,255,255,0.5)", margin: "0 0 3px" }}>借り換え後の月々</p>
-              <p style={{ fontSize: 20, fontWeight: 800, color: "#e8963e", margin: 0 }}>{fmt(result.afterMonthly)}<span style={{ fontSize: 11 }}>円</span></p>
+              <p style={{ fontSize: 20, fontWeight: 800, color: T.primary, margin: 0 }}>{fmt(result.afterMonthly)}<span style={{ fontSize: 11 }}>円</span></p>
               <p style={{ fontSize: 10, color: "rgba(255,255,255,0.4)", margin: "3px 0 0" }}>{newRate1}% / {newYears}年</p>
             </div>
           </div>
@@ -601,7 +594,7 @@ export default function KariSapoSimulator() {
             </div>
             <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}>
               <span style={{ fontSize: 12, color: "rgba(255,255,255,0.6)" }}>総返済額（借り換え後）</span>
-              <span style={{ fontSize: 15, fontWeight: 700, color: "#e8963e" }}>{fmtMan(result.afterTotal)}万円</span>
+              <span style={{ fontSize: 15, fontWeight: 700, color: T.primary }}>{fmtMan(result.afterTotal)}万円</span>
             </div>
             {mode === "reform" && (
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}>
@@ -654,8 +647,8 @@ export default function KariSapoSimulator() {
                   </PieChart>
                 </ResponsiveContainer>
                 <div style={{ display: "flex", justifyContent: "center", gap: 10, marginTop: 2 }}>
-                  <span style={{ fontSize: 10, color: "#0f2848" }}>● 元本</span>
-                  <span style={{ fontSize: 10, color: "#e8963e" }}>● 利息</span>
+                  <span style={{ fontSize: 10, color: T.accentDark }}>● 元本</span>
+                  <span style={{ fontSize: 10, color: T.primary }}>● 利息</span>
                 </div>
               </div>
             ))}
@@ -669,8 +662,8 @@ export default function KariSapoSimulator() {
               <XAxis dataKey="name" tick={{ fontSize: 11, fill: "#5a6a7e" }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fontSize: 10, fill: "#9aa5b4" }} axisLine={false} tickLine={false} tickFormatter={v => `${Math.round(v / 10000)}万`} width={45} />
               <Tooltip formatter={v => `${fmtMan(v)}万円`} />
-              <Bar dataKey="total" name="総返済額" fill="#0f2848" radius={[6, 6, 0, 0]} />
-              <Bar dataKey="interest" name="うち利息" fill="#e8963e" radius={[6, 6, 0, 0]} />
+              <Bar dataKey="total" name="総返済額" fill={T.accentDark} radius={[6, 6, 0, 0]} />
+              <Bar dataKey="interest" name="うち利息" fill={T.primary} radius={[6, 6, 0, 0]} />
               <Legend wrapperStyle={{ fontSize: 11 }} />
             </BarChart>
           </ResponsiveContainer>
@@ -682,14 +675,14 @@ export default function KariSapoSimulator() {
             width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center",
             background: "none", border: "none", cursor: "pointer", padding: 0,
           }}>
-            {sectionTitle("金融機関 金利比較", "千葉エリア主要金融機関")}
+            {sectionTitle("金融機関 金利比較", `${CONFIG.area}エリア主要金融機関`)}
             <span style={{ fontSize: 18, color: "#7a8a9e", transition: "transform 0.3s", transform: showBanks ? "rotate(180deg)" : "rotate(0deg)" }}>▼</span>
           </button>
           {showBanks && (
             <div style={{ overflowX: "auto", marginTop: 8 }}>
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
                 <thead>
-                  <tr style={{ background: "#0f2848" }}>
+                  <tr style={{ background: T.accentDark }}>
                     <th style={{ padding: "8px 10px", color: "#fff", fontWeight: 700, textAlign: "left", borderRadius: "8px 0 0 0" }}>金融機関</th>
                     <th style={{ padding: "8px 10px", color: "#fff", fontWeight: 700, textAlign: "center" }}>変動</th>
                     <th style={{ padding: "8px 10px", color: "#fff", fontWeight: 700, textAlign: "center" }}>10年固定</th>
@@ -697,56 +690,62 @@ export default function KariSapoSimulator() {
                   </tr>
                 </thead>
                 <tbody>
-                  {banks.map((b, i) => (
+                  {CONFIG.banks.map((b, i) => (
                     <tr key={i} style={{ background: i % 2 === 0 ? "#f8fafb" : "#fff" }}>
                       <td style={{ padding: "8px 10px", fontWeight: 600, color: "#2c3e50", borderBottom: "1px solid #eef1f5" }}>{b.name}</td>
-                      <td style={{ padding: "8px 10px", textAlign: "center", fontWeight: 700, color: "#0f2848", borderBottom: "1px solid #eef1f5" }}>{b.variable.toFixed(3)}%</td>
+                      <td style={{ padding: "8px 10px", textAlign: "center", fontWeight: 700, color: T.accentDark, borderBottom: "1px solid #eef1f5" }}>{b.variable.toFixed(3)}%</td>
                       <td style={{ padding: "8px 10px", textAlign: "center", fontWeight: 700, color: "#5a6a7e", borderBottom: "1px solid #eef1f5" }}>{b.fixed10.toFixed(2)}%</td>
                       <td style={{ padding: "8px 10px", textAlign: "center", fontWeight: 700, color: "#5a6a7e", borderBottom: "1px solid #eef1f5" }}>{b.fixed35.toFixed(2)}%</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-              <p style={{ fontSize: 10, color: "#9aa5b4", margin: "6px 0 0" }}>※ 金利は参考値です。最新の金利は各金融機関にお問い合わせください。</p>
+              <p style={{ fontSize: 10, color: "#9aa5b4", margin: "6px 0 0" }}>
+                ※ {CONFIG.bankDataDate}時点の参考値です。最新の金利は各金融機関にお問い合わせください。
+              </p>
             </div>
           )}
         </div>
 
         {/* ── CTA Section ── */}
         <div style={{
-          ...card, background: "linear-gradient(135deg, #fff8f0, #fff5eb)",
-          border: "1px solid #f0d4b0", textAlign: "center", padding: "24px 18px",
+          ...card, background: "linear-gradient(135deg, #f4faf4, #eef6ee)",
+          border: "1px solid rgba(90,180,80,0.35)", textAlign: "center", padding: "24px 18px",
         }}>
-          <p style={{ fontSize: 18, fontWeight: 900, color: "#0f2848", margin: "0 0 6px" }}>
-            借り換えの無料相談はこちら
+          <p style={{ fontSize: 18, fontWeight: 900, color: T.accentDark, margin: "0 0 6px" }}>
+            {M.ctaTitle}
           </p>
-          <p style={{ fontSize: 12, color: "#7a8a9e", margin: "0 0 16px", lineHeight: 1.6 }}>
-            金融機関の比較・最適プランのご提案を<br />専門スタッフが無料でサポートします
+          <p style={{ fontSize: 12, color: T.secondary, margin: "0 0 16px", lineHeight: 1.6 }}>
+            {M.ctaSub}
           </p>
-          <a href="https://www.karikae-madoguchi.com/" target="_blank" rel="noopener noreferrer"
+          <a href={CONFIG.company.siteUrl} target="_blank" rel="noopener noreferrer"
             style={{
               display: "block", padding: "14px 20px", borderRadius: 12, textDecoration: "none",
-              background: "linear-gradient(135deg, #e8963e, #d4782a)", color: "#fff",
+              background: `linear-gradient(135deg, ${T.primary}, #489f42)`, color: "#fff",
               fontSize: 15, fontWeight: 800, marginBottom: 10,
-              boxShadow: "0 4px 16px rgba(232,150,62,0.35)",
+              boxShadow: "0 4px 16px rgba(90,180,80,0.35)",
             }}>
-            カリサポ 公式サイトで相談する
+            {M.ctaSiteButton}
           </a>
-          <a href="https://www.instagram.com/karisapokuramoto/" target="_blank" rel="noopener noreferrer"
-            style={{
-              display: "block", padding: "12px 20px", borderRadius: 12, textDecoration: "none",
-              background: "#fff", color: "#0f2848", border: "2px solid #0f2848",
-              fontSize: 13, fontWeight: 700, marginBottom: 10,
-            }}>Instagram をフォローする</a>
-          <a href="https://line.me/R/ti/p/@440txxip?ts=02150008&oat_content=url" target="_blank" rel="noopener noreferrer"
-            style={{
-              display: "inline-flex", alignItems: "center", gap: 6, padding: "10px 20px",
-              borderRadius: 10, background: "#06C755", textDecoration: "none",
-              boxShadow: "0 4px 16px rgba(6,199,85,0.35)",
-            }}>
-            <span style={{ fontSize: 18 }}>💬</span>
-            <span style={{ fontSize: 14, fontWeight: 800, color: "#fff" }}>LINE で無料診断する</span>
-          </a>
+          {F.showInstagram && (
+            <a href={CONFIG.company.instagramUrl} target="_blank" rel="noopener noreferrer"
+              style={{
+                display: "block", padding: "12px 20px", borderRadius: 12, textDecoration: "none",
+                background: "#fff", color: T.accentDark, border: `2px solid ${T.accentDark}`,
+                fontSize: 13, fontWeight: 700, marginBottom: 10,
+              }}>{M.ctaInstagramButton}</a>
+          )}
+          {F.showLine && (
+            <a href={CONFIG.company.lineUrl} target="_blank" rel="noopener noreferrer"
+              style={{
+                display: "inline-flex", alignItems: "center", gap: 6, padding: "10px 20px",
+                borderRadius: 10, background: T.lineGreen, textDecoration: "none",
+                boxShadow: "0 4px 16px rgba(6,199,85,0.35)",
+              }}>
+              <span style={{ fontSize: 18 }}>💬</span>
+              <span style={{ fontSize: 14, fontWeight: 800, color: "#fff" }}>{M.ctaLineButton}</span>
+            </a>
+          )}
         </div>
 
         {/* ── Disclaimer ── */}
@@ -762,13 +761,15 @@ export default function KariSapoSimulator() {
         </div>
 
         <div style={{ textAlign: "center", padding: "20px 0 0" }}>
-          <p style={{ fontSize: 10, color: "#9aa5b4", margin: 0 }}>Powered by カリサポ ー 住宅ローン借り換えサービス</p>
+          <p style={{ fontSize: 10, color: T.secondary, margin: 0, fontWeight: 600 }}>
+            Powered by {M.poweredBy}
+          </p>
         </div>
       </div>
 
       <style>{`
-        input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 3px solid #0f2848; box-shadow: 0 2px 6px rgba(0,0,0,0.15); cursor: pointer; }
-        input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 3px solid #0f2848; box-shadow: 0 2px 6px rgba(0,0,0,0.15); cursor: pointer; }
+        input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 3px solid ${T.accentDark}; box-shadow: 0 2px 6px rgba(0,0,0,0.15); cursor: pointer; }
+        input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 3px solid ${T.accentDark}; box-shadow: 0 2px 6px rgba(0,0,0,0.15); cursor: pointer; }
         input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
         input[type="number"] { -moz-appearance: textfield; }
         * { box-sizing: border-box; }
